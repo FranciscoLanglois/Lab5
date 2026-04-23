@@ -5,4 +5,5 @@ class Vet < ApplicationRecord
     validates :last_name, presence: true
     validates :email, presence: true, uniqueness: true, format: { with: VALID_EMAIL_REGEX}
     validates :specialization, presence: true
+    scope :by_specialization, ->(specialization) {where(specialization: specialization)}
 end

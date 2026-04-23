@@ -13,4 +13,9 @@ class Pet < ApplicationRecord
         errors.add(:date_of_birth)
         end
     end
+    scope :by_species, ->(species) {where(species: species)}
+    before_save :capitalize_name
+    def capitalize_name
+        self.name = name.upcase
+    end
 end

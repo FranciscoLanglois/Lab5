@@ -5,4 +5,8 @@ class Owner < ApplicationRecord
     validates :last_name, presence: true
     validates :email, presence: true, uniqueness: true, format: { with: VALID_EMAIL_REGEX}
     validates :phone, presence: true
+    before_validation :normalize_email
+    def normalize_email
+        self.email = email.strip.downcase
+    end
 end

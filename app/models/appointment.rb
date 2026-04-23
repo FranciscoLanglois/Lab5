@@ -8,4 +8,6 @@ class Appointment < ApplicationRecord
     validates :pet_id, presence: true 
     validates :vet_id, presence: true
     validates :status, presence: true
+    scope :upcoming, -> {where('date > ?', Time.current).order(date: :asc)}
+    scope :past, -> {where('date < ?', Time.current).order(date: :desc)}
 end 
